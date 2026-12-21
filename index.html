@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Как ты стала собой">
 <meta property="og:title" content="Как ты стала собой – игра-симулятор">
-<meta property="og:description" content="Пройди путь девочки Ани от 3 до 15 лет и посмотри, как то, что она усвоила в детстве, живёт во взрослой жизни. Игра займёт около 10 минут.">
+<meta property="og:description" content="Пройди путь девочки Ани от 3 до 15 лет и посмотри, как то, что она усвоила в детстве, живёт во взрослой жизни. Игра займёт 10–15 минут.">
 <meta property="og:url" content="https://masharo1207.github.io/kak-ty-stala-soboy/">
 <meta property="og:image" content="https://masharo1207.github.io/kak-ty-stala-soboy/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Взрослая Аня держит за руку маленькую Аню возле дома с сердцем">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Как ты стала собой – игра-симулятор">
-<meta name="twitter:description" content="Пройди путь девочки Ани от 3 до 15 лет и посмотри, как то, что она усвоила в детстве, живёт во взрослой жизни. Игра займёт около 10 минут.">
+<meta name="twitter:description" content="Пройди путь девочки Ани от 3 до 15 лет и посмотри, как то, что она усвоила в детстве, живёт во взрослой жизни. Игра займёт 10–15 минут.">
 <meta name="twitter:image" content="https://masharo1207.github.io/kak-ty-stala-soboy/og.png">
 <title>Как ты стала собой – игра-симулятор</title>
 <meta name="description" content="Игра-симулятор: пройди путь девочки Ани от 3 до 15 лет и посмотри, как детский опыт живёт во взрослой жизни.">
@@ -961,7 +961,7 @@ function fresh(){
   const used={}; bands.forEach(b=>used[b]=0);
   const perBand=bands.map(b=>{const pool=inBand(b).filter(isNew);const k=shuffle(pool.length?pool:inBand(b))[0];used[b]++;return k});
   const rest=[];
-  const fill=pool=>{for(const k of shuffle(pool)){if(perBand.length+rest.length>=N_CHILD)break;const b=CHILD[k].band;if(perBand.includes(k)||rest.includes(k)||used[b]>=cap[b])continue;rest.push(k);used[b]++}};
+  const fill=pool=>{for(const k of shuffle(pool)){if(perBand.length+rest.length>=N_CHILD)break;const b=CHILD[k].band;if(perBand.includes(k)||rest.includes(k)||used[b]>=cap[b]||perBand.concat(rest).some(j=>CHILD[j].age===CHILD[k].age))continue;rest.push(k);used[b]++}};
   fill(CHILD.map((_,k)=>k).filter(isNew)); fill(CHILD.map((_,k)=>k));
   const childIdx = perBand.concat(rest).sort((a,b)=>CHILD[a].age-CHILD[b].age || a-b);
   const order = childIdx.map(k => shuffle(CHILD[k].opts.map((_,i)=>i)));
@@ -1151,8 +1151,7 @@ function render(){
    <h2>Об игре</h2>
    <p>Это игра-симулятор. Ты проживаешь детство девочки Ани: в каждой сцене выбираешь, как поступили взрослые, и понимаешь, какой вывод из этого могла сделать Аня.</p>
    <p>Она вырастает, и ты видишь, как это проявляется в её взрослой жизни. В конце игры ты узнаешь её основной способ взаимодействовать с миром, который когда-то помогал. А сейчас?</p>
-   <span class="tag">Игра займёт около 10 минут</span>
-   <p class="note" style="margin-top:10px">В игре есть сцены с криком и грубостью. Проходи в своём темпе и останавливайся, если станет тяжело.</p>
+   <span class="tag">Игра займёт 10–15 минут</span>
   </section>
   <section class="spheres" id="spheres">
    <h2>Где увидеть<br>взрослую Аню?</h2>
@@ -1164,7 +1163,7 @@ function render(){
    <h2>Что ты увидишь</h2>
    <div class="cards">
     <div class="card"><span class="num">1</span><b>Что Аня поняла о себе и мире</b>После каждой сцены из детства ты выбираешь, какое представление о себе и окружающем мире могло сложиться у девочки. Выбирай то, что ближе тебе.</div>
-    <div class="card"><span class="num">2</span><b>Как детский опыт влияет на взрослую жизнь</b>Ситуации в отношениях, с детьми или на работе, где видно, как детство отражается в поступках взрослой Ани.</div>
+    <div class="card"><span class="num">2</span><b>Как детский опыт влияет на взрослую жизнь</b>Ситуации в отношениях, с детьми или на работе, в которых видно, как детство проявляется во взрослой жизни Ани.</div>
     <div class="card"><span class="num">3</span><b>Выбор: привычный способ или новый</b>В каждой взрослой ситуации можно выбрать привычный способ или новый и увидеть, что из этого выйдет.</div>
    </div>
   </section>
