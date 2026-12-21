@@ -91,6 +91,8 @@ a{color:var(--deeper);font-weight:600}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.12);font-size:15px;line-height:1.4;transition:background .15s,transform .1s}
 .opt:hover{background:var(--lime)}.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.12)}
+.opt.on{background:var(--deep);border-color:var(--deep);color:#fff}
+details.alt{margin-top:4px}details.alt>summary{list-style:none;cursor:pointer;margin-bottom:12px}details.alt>summary::-webkit-details-marker{display:none}details.alt[open]>summary{display:none}
 .ghost{display:block;width:100%;text-align:center;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:30px;padding:14px 16px;font-weight:600;font-size:15px;transition:background .15s}
 .ghost:hover{background:var(--lime)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1195,7 +1197,10 @@ function render(){
    <div class="bubble">${o[0]}</div>
    <h3 style="margin-top:6px">Что могла уяснить Аня из этой ситуации?</h3>
    <p class="muted">Выбери то, что ближе тебе.</p>
-   <div class="opts">${S.corder[S.i].map(j=>`<button class="opt" data-d="${j}">«${cs[j][0].replace(/\.$/,"")}»</button>`).join("")}</div>
+   <div class="opts">${S.corder[S.i].map(j=>`<button class="opt${S.dec===j?" on":""}" data-d="${j}">«${cs[j][0].replace(/\.$/,"")}»</button>`).join("")}</div>
+   <h3 style="margin-top:18px">Что почувствовала Аня?</h3>
+   <div class="feels">${FEELS.map((x,k)=>`<button class="feel${S.feels[S.i]===k?" on":""}" data-f="${k}">${x[0]}</button>`).join("")}</div>
+   <button class="btn" id="next"${S.dec==null||S.feels[S.i]==null?" disabled":""}>${S.i<nC-1?"Аня растёт дальше":"Аня выросла"}</button>
   </div>`;
  }
  else if(S.screen==="childFeel"){
@@ -1247,7 +1252,7 @@ function render(){
    <p class="muted">${a.text}</p>
    <div class="box ${nw?"lime":"peach"}" style="padding-top:20px"><svg class="badge" data-art="${nw?"sprout":"wave"}" viewBox="0 0 60 60" aria-hidden="true"></svg><div class="label">${mainL}</div><p>${nw?v[2]:v[1]}</p></div>
    ${!nw && !op && LATER[S.adultIdx[S.i]] ? `<div class="box pink"><div class="label">К чему это может привести</div><p>${LATER[S.adultIdx[S.i]][t]}</p></div>` : ""}
-   <div class="box blue"><div class="label">${otherL}</div><p>${nw?v[1]:v[2]}</p></div>
+   <details class="alt"><summary class="ghost">${op?(nw?"А когда есть силы?":"А если Аня потеряет опору?"):(nw?"Посмотреть привычный способ":"Посмотреть новый способ")}</summary><div class="box blue"><div class="label">${otherL}</div><p>${nw?v[1]:v[2]}</p></div></details>
    <button class="btn" id="next">${S.i<nA-1?"Дальше":"Узнать итог"}</button>
   </div>`;
  }
@@ -1269,15 +1274,14 @@ function render(){
    <p>${NEEDS[r[0][0]]}</p>
    <div class="label">Во взрослой жизни</div>
    <ul>${t.adult.map(x=>`<li>${x}</li>`).join("")}</ul>
-   <div class="label">Вопрос, который стоит задавать себе</div>
+   <div class="label">Вопрос к себе</div>
    <p>Когда ${t.when}, можно остановиться и спросить себя:</p>
    <div class="bubble" style="margin-top:12px">${t.q}</div>
    <p class="small" style="margin-top:14px;opacity:.9">${op?"Чем чаще задаёшь себе этот вопрос, тем легче возвращаться к себе.":"Так у привычного способа появляется пауза, а вместе с ней – выбор."}</p>
    <div class="sign"><span>игра «Как ты стала собой»</span>${NICK}</div>
   </div>
   <div class="wrap" style="margin-top:20px">
-   <button class="btn" id="share">Поделиться результатом</button>
-   <p class="note center" style="margin-top:-6px">Картинка для сторис и ссылка на игру</p>
+   <details class="alt"><summary class="ghost">Подробнее о моей истории</summary>
    ${feelBlock()}
    ${decBlock()}
    ${likedBlock()}
@@ -1285,6 +1289,7 @@ function render(){
    <div class="label" style="margin-top:6px">Из чего сложилась история</div>
    <div class="bars">${r.map((x,k)=>`<div class="bar ${k===0?"top":""}"><span>${TYPES[x[0]].name}</span><span class="t"><i style="width:${x[1]/max*100}%;background:${k===0?"#73A886":TYPE_COL[x[0]]}"></i></span><span>${x[1]}</span></div>`).join("")}</div>
    <p>${op?`Во взрослой жизни ${S.newWays} ${plural(S.newWays,"раз","раза","раз")} из ${nA} была выбрана сцена, где опора теряется и снова возвращается. Опора – это не идеальность, а умение возвращаться к себе.`:(S.newWays===0?"Во взрослой жизни новый способ не был выбран ни разу. Так бывает: привычный способ кажется единственным.":`Во взрослой жизни новый способ был выбран ${S.newWays} ${plural(S.newWays,"раз","раза","раз")} из ${nA}. Каждый такой раз – маленький шаг к себе.`)}</p>
+   </details>
    <div class="box blue">
     <div class="label">Что это значит</div>
     <p class="small">Это способ, которым ребёнок справлялся с тем, что было вокруг, чтобы сохранить любовь и безопасность. Когда-то он помогал. Но ребёнок вырастает, а способ остаётся прежним, и иногда во взрослой жизни он уже мешает.</p>
@@ -1297,6 +1302,7 @@ function render(){
      <a class="lk" href="${TG_URL}" target="_blank" rel="noopener"><span>Telegram «На своей стороне»</span><small>вопросы, которые помогают опереться на себя</small></a>
      <a class="lk" href="${VK_URL}" target="_blank" rel="noopener"><span>ВКонтакте «Рядом. Пространство поддержки материнства»</span><small>поддержка для мам</small></a>
     </div></div>
+   <button class="ghost" id="share" style="margin-bottom:10px">Отправить игру подруге</button>
    <button class="ghost" id="again">Пройти ещё раз с новыми ситуациями</button>
    <p class="note">Это игра для самоисследования, а не психологический тест и не диагноз. Аня – вымышленная героиня. Если что-то откликнулось сильно, это может быть поводом поговорить со специалистом.</p>
    ${AUTHOR}
@@ -1316,21 +1322,23 @@ function bind(){
  $("#go")?.addEventListener("click",()=>document.getElementById("spheres").scrollIntoView({behavior:"smooth"}));
  $("#home")?.addEventListener("click",()=>{ if(S.screen==="intro") return; S=fresh(); render(); });
  $("#resume")?.addEventListener("click",()=>{ const v=savedUnfinished(); if(v){S=v;render()} });
- $("#share")?.addEventListener("click",e=>shareResult(e.currentTarget));
+ $("#share")?.addEventListener("click",e=>shareGame(e.currentTarget));
  app.querySelectorAll("[data-sphere]").forEach(b=>b.addEventListener("click",()=>{
   S.sphere=b.dataset.sphere; S.adultIdx=pickAdult(S.sphere); SEEN.child=[...new Set(SEEN.child.concat(S.childIdx))]; SEEN.adult=[...new Set(SEEN.adult.concat(S.adultIdx))]; saveSeen(); S.screen="child"; S.i=0; render();
  }));
  app.querySelectorAll(".opt[data-k]").forEach(b=>b.addEventListener("click",()=>{
-  S.pick=+b.dataset.k; S.scores[C(S.i).opts[S.pick][1]]+=1; S.screen="childDecide"; render();
+  S.pick=+b.dataset.k; S.scores[C(S.i).opts[S.pick][1]]+=1; S.dec=null; S.screen="childDecide"; render();
  }));
  app.querySelectorAll(".opt[data-d]").forEach(b=>b.addEventListener("click",()=>{
-  S.dec=+b.dataset.d; S.scores[CONCL[S.childIdx[S.i]][S.dec][1]]+=2; S.decs[S.i]=CONCL[S.childIdx[S.i]][S.dec][0]; S.screen="childFeel"; render();
+  S.dec=+b.dataset.d; app.querySelectorAll(".opt[data-d]").forEach(x=>x.classList.toggle("on",x===b));
+  const n=$("#next"); if(n) n.disabled=S.feels[S.i]==null; saveState();
  }));
  app.querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",()=>{
   S.adultPick=b.dataset.a; if(S.adultPick==="new") S.newWays++; S.screen="adultReveal"; render();
  }));
  $("#next")?.addEventListener("click",()=>{
-  if(S.screen==="childFeel"){ if(S.feels[S.i]==null) return; if(S.i<S.childIdx.length-1){S.i++;S.screen="child"} else {S.screen="interlude"} }
+  if(S.screen==="childDecide"){ if(S.dec==null||S.feels[S.i]==null) return; S.scores[CONCL[S.childIdx[S.i]][S.dec][1]]+=2; S.decs[S.i]=CONCL[S.childIdx[S.i]][S.dec][0]; S.dec=null; if(S.i<S.childIdx.length-1){S.i++;S.screen="child"} else {S.screen="interlude"} }
+  else if(S.screen==="childFeel"){ if(S.feels[S.i]==null) return; if(S.i<S.childIdx.length-1){S.i++;S.screen="child"} else {S.screen="interlude"} }
   else if(S.screen==="interlude"){ S.i=0; S.aTypes=adultTypes(); S.screen="adult" }
   else if(S.screen==="adultReveal"){ if(S.i<S.adultIdx.length-1){S.i++;S.screen="adult"} else {S.screen="result"} }
   render();
@@ -1338,7 +1346,7 @@ function bind(){
  $("#again")?.addEventListener("click",()=>{clearState();S=fresh();render()});
  app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
   S.feels[S.i]=+b.dataset.f; app.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));
-  const n=$("#next"); if(n) n.disabled=false; saveState();
+  const n=$("#next"); if(n) n.disabled=(S.screen==="childDecide"&&S.dec==null); saveState();
  }));
  app.querySelectorAll("[data-like]").forEach(b=>b.addEventListener("click",()=>{
   const k=b.dataset.like, on=!S.liked.includes(k);
@@ -1443,6 +1451,12 @@ function showSheet(url,blob){
  const close=()=>d.remove();
  d.addEventListener("click",e=>{if(e.target===d)close()}); d.querySelector(".x").onclick=close;
  d.querySelector("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(SITE_URL);e.target.textContent="Ссылка скопирована"}catch(_){e.target.textContent=SITE_URL}};
+}
+async function shareGame(btn){
+ goal("share",{type:ranked()[0][0]});
+ const text="Игра «Как ты стала собой» – о том, как детство проявляется во взрослой жизни. Попробуй пройти:";
+ if(navigator.share){try{await navigator.share({title:"Как ты стала собой",text,url:SITE_URL});return}catch(e){if(e&&e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(text+" "+SITE_URL);btn.textContent="Ссылка скопирована – отправь её подруге"}catch(e){btn.textContent=SITE_URL}
 }
 async function shareResult(btn){
  const t=TYPES[ranked()[0][0]];
