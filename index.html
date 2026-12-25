@@ -528,7 +528,7 @@ const ADULT = [
  {group:"work", who:"С коллегой", title:"Чужая задача", text:"Коллега подходит к Ане: «Возьмёшь мою задачу? Ты же быстро сделаешь, а у меня завал».", by:{
   udobnaya:["«Конечно!» Хотя у неё своих задач на неделю.","Она снова задерживается допоздна с чужой работой.","«Сейчас не смогу, у меня своя срочная задача». Коллега кивает и идёт к другому."],
   silnaya:["Аня берёт задачу и не говорит, что ей тоже тяжело.","Все знают: Аня вытянет. И кладут на неё всё больше.","Аня говорит: «Я тоже в завале. Давай попросим помощи у руководителя»."],
-  otlichnitsa:["Она берёт задачу и делает её даже лучше своей, чтобы все видели, какая она ценная.","Её ценят за полезность, и она берёт на себя ещё больше.","Аня вспоминает: её ценность не измеряется количеством задач. И отказывается."],
+  otlichnitsa:["Аня берёт задачу и вкладывается в неё больше, чем в свою. Где-то внутри она надеется: теперь её точно будут ценить.","Её ценят за полезность, и она берёт на себя ещё больше.","Аня вспоминает: её ценность не измеряется количеством задач. И отказывается."],
   nevidimka:["Она молча соглашается, а потом злится весь день.","Коллега не знает, что Аня злится, и попросит снова.","Аня говорит как есть: «Мне неловко отказывать, но я не успею»."],
   chutkaya:["Аня думает: если откажу, коллега обидится и будет хуже ко мне относиться.","Она платит своим временем за чужое хорошее настроение.","Аня отказывает. И видит: коллега, кажется, вообще не обиделся."],
   opora:["«Сегодня не могу. В четверг помогу с частью». Ей не нужно спасать всех.","Её «нет» никого не разрушает.","Аня соглашается взять чужую задачу. Через час возвращается к коллеге: «Извини, я поторопилась. Не успею»."]}},
@@ -635,7 +635,7 @@ const ADULT = [
   chutkaya:["Аня весь день ждёт новых сообщений и вздрагивает от каждого уведомления.","Тревога забирает весь рабочий день.","Аня выключает уведомления на час и спокойно делает свою работу."],
   opora:["«Давай разберёмся спокойно. И, пожалуйста, без «сколько можно»». Она отвечает твёрдо и без крика.","Она защищает себя и остаётся профессионалом.","Аня в ответ пишет резко. Потом пишет коллеге лично: «Я погорячилась. Давай разберёмся спокойно»."]}},
  {group:"work", who:"С рабочим чатом", title:"Отпуск", text:"Аня в долгожданном отпуске на море. Телефон разрывается от сообщений из рабочего чата.", by:{
-  udobnaya:["Аня отвечает всем, пока дети ждут её на пляже. Неудобно не ответить.","Отпуск проходит наполовину в телефоне.","Аня пишет: «Я в отпуске до 15-го. По срочным вопросам – к Марине». И выключает чат."],
+  udobnaya:["Аня отвечает всем, пока дети ждут её на пляже. Неудобно не ответить.","Отпуск проходит наполовину в телефоне. Дети зовут купаться, а Аня отвечает: «Сейчас, ещё одно сообщение».","Аня пишет: «Я в отпуске до 15-го. По срочным вопросам – к Марине». И выключает чат."],
   silnaya:["Аня решает по вечерам сама сделать пару задач, чтобы потом не разгребать.","Отдых превращается в удалённую работу.","Аня просит коллегу подстраховать её до конца отпуска."],
   otlichnitsa:["Аня думает: если не отвечу, решат, что я плохой сотрудник.","Отпуск для неё – награда, которую ещё надо заработать.","Аня говорит себе: «Я имею право отдыхать. Это не делает меня хуже»."],
   nevidimka:["Аня молча читает все сообщения и злится, но ничего не пишет.","Она вроде бы не работает, но и не отдыхает.","Аня пишет в чат, что она в отпуске, и удаляет приложение на неделю."],
@@ -895,7 +895,7 @@ const LATER=[
 "chutkaya": "Постоянное ожидание удара истощает. Тревога забирает силы на всю работу."
 },
 {
-"udobnaya": "Отпуск без отдыха не восстанавливает. Усталость накапливается год за годом.",
+"udobnaya": "Без настоящего отдыха силы не восстанавливаются. А время с детьми, которого так ждали, проходит мимо.",
 "silnaya": "Отдых превращается в работу, а силы так и не восстанавливаются. Это путь к выгоранию.",
 "otlichnitsa": "Без настоящего отдыха силы не восстанавливаются, и работа радует всё меньше.",
 "nevidimka": "Злость без выхода и отдых без отдыха копят напряжение. Возвращаясь из отпуска, Аня чувствует себя ещё более уставшей.",
@@ -1143,7 +1143,18 @@ function ages(idx, adult){
 function render(){
  let h="";
  const nC=S.childIdx.length, nA=S.adultIdx.length;
- if(S.screen==="intro"){
+ if(S.screen==="back"){
+  const v=PENDING||{}, ch=["child","childDecide","childFeel"].includes(v.screen), ad=["adult","adultReveal"].includes(v.screen);
+  const where = ch ? `Детство · ${v.i+1} из ${v.childIdx.length}` : ad ? `Взрослая жизнь · ${v.i+1} из ${v.adultIdx.length}` : v.screen==="interlude" ? "Аня выросла" : "";
+  h=`${TOP}<div class="wrap fade" style="margin-top:40px">
+   <div class="eyebrow">С возвращением</div>
+   <h1>Продолжим?</h1>
+   <p>Ты не закончила игру${where?`. Ты остановилась здесь: <b>${where}</b>`:""}.</p>
+   <button class="btn" id="cont" style="width:100%;margin-top:8px">Продолжить с того же места</button>
+   <button class="ghost" id="restart" style="margin-top:10px">Начать заново</button>
+  </div>`;
+ }
+ else if(S.screen==="intro"){
   h=`${TOP}
   <section class="hero">
    <h1>Как ты<br>стала собой</h1>
@@ -1319,6 +1330,8 @@ function bind(){
  const $=s=>app.querySelector(s);
  $("#go")?.addEventListener("click",()=>document.getElementById("spheres").scrollIntoView({behavior:"smooth"}));
  $("#home")?.addEventListener("click",()=>{ if(S.screen==="intro") return; S=fresh(); render(); });
+ $("#cont")?.addEventListener("click",()=>{ if(PENDING){S=PENDING;PENDING=null;render()} });
+ $("#restart")?.addEventListener("click",()=>{ PENDING=null; clearState(); S=fresh(); render(); });
  $("#resume")?.addEventListener("click",()=>{ const v=savedUnfinished(); if(v){S=v;render()} });
  $("#share")?.addEventListener("click",e=>shareGame(e.currentTarget));
  app.querySelectorAll("[data-sphere]").forEach(b=>b.addEventListener("click",()=>{
@@ -1380,7 +1393,8 @@ function goal(name,params){ if(METRIKA_ON){ try{ ym(METRIKA_ID,"reachGoal",name,
 
 /* --- сохранение прогресса: можно закрыть вкладку и вернуться --- */
 const SAVE_KEY="ktss-game-v3";
-function saveState(){ try{ if(S.screen!=="intro") localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e){} }
+let PENDING=null;
+function saveState(){ try{ if(S.screen!=="intro"&&S.screen!=="back") localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e){} }
 function loadState(){ try{ const v=JSON.parse(localStorage.getItem(SAVE_KEY)); if(v&&Array.isArray(v.childIdx)&&Array.isArray(v.adultIdx)&&v.screen&&v.screen!=="intro") return v; }catch(e){} return null; }
 function clearState(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 function savedUnfinished(){ const v=loadState(); return v && v.screen!=="result" ? v : null; }
@@ -1475,7 +1489,7 @@ async function shareResult(btn){
 
 function start(data){
  if(data && data.S && data.S.childIdx && "sphere" in data.S){ S=data.S; }
- else { const v=savedUnfinished(); S = v || fresh(); }
+ else { const v=savedUnfinished(); S=fresh(); if(v){ PENDING=v; S.screen="back"; } }
  render();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
