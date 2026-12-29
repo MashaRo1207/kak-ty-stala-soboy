@@ -112,6 +112,9 @@ details.alt{margin-top:4px}details.alt>summary{list-style:none;cursor:pointer;ma
 .box h3{font-size:clamp(18px,5.4vw,21px);font-weight:600;line-height:1.35}
 .badge{position:absolute;right:12px;top:-20px;width:46px;height:46px}
 .grown{display:block;width:100%;height:auto}
+.grown.fit{height:clamp(100px,calc(100svh - 540px),260px)}.green.fitg{padding-bottom:8px}
+.spheres.pick{padding-bottom:14px}.spheres.pick h2{margin:0 0 10px}.spheres.pick .grid{gap:6px 10px}.spheres.pick .sp{padding:4px 2px 6px;gap:3px}.spheres.pick .sp svg{width:66px;height:62px}.spheres.pick .sp small{font-size:12px;line-height:1.3}
+
 .green{background:var(--hill);padding:4px 20px 28px;margin-top:-2px}
 /* итог */
 .res{background:var(--deep);color:#fff;padding:26px 20px 30px;margin-top:6px}
@@ -260,7 +263,7 @@ const CHILD = [
   ["Мама кричит: «А ну замолчи! Ещё раз заревёшь – получишь!»","nevidimka","Мои слёзы никому не нужны. Лучше не показывать, что больно."],
   ["«Сама виновата, говорила же: не бегай!»","udobnaya","Надо слушаться, тогда не будут ругать."],
   ["Мама разговаривает по телефону и машет рукой: «Потом!»","silnaya","Справлюсь сама. Всё равно никто не подойдёт."],
-  ["Мама пугается и кричит громче, чем плачет Аня","chutkaya","Когда мне плохо, маме ещё хуже. Надо следить за мамой."],
+  ["Мама пугается сильнее, чем сама Аня: «Ой-ой-ой! Что ты наделала!»","chutkaya","Когда мне плохо, маме ещё хуже. Надо следить за мамой."],
   ["Мама подбегает, дует на коленку: «Ну-ка, покажи. Ох, ободрала. Пойдём заклеим»","opora","Когда больно, можно попросить помощи, и ко мне придут."]]},
  {band:0, age:4, text:"Ане 4 года. Ночью ей страшно в темноте. Она зовёт маму.", opts:[
   ["«Хватит выдумывать, спи давай!»","nevidimka","Мой страх – это глупости. Лучше молчать."],
@@ -989,6 +992,7 @@ const NICK_A=`<a href="${IG}" target="_blank" rel="noopener">${NICK}</a>`;
 const LOGO=`<svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M3 28 V13 L14 3 L25 13 V28" fill="none" stroke="#3D3D3A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 26 C7 21 7 16 11 15 C13 14.5 14 16 14 17 C14 16 15 14.5 17 15 C21 16 21 21 14 26Z" fill="#A9C99A"/></svg>`;
 const TOP=`<nav class="topbar"><button class="logo" id="home" aria-label="На главную">${LOGO}<span>Как ты стала собой<small>игра-симулятор</small></span></button></nav>`;
 const TG_URL="https://t.me/na_svoey_storone_ya", VK_URL="https://vk.ru/ya_____ryadom";
+const DIARY_URL="https://t.me/na_svoey_storone_ya/28";
 const TG_A=`<a href="${TG_URL}" target="_blank" rel="noopener">«На своей стороне»</a>`;
 const VK_A=`<a href="${VK_URL}" target="_blank" rel="noopener">«Рядом. Пространство поддержки материнства»</a>`;
 const AUTHOR=`<p class="author">Автор: Мария Розуменко<br>Instagram ${NICK_A}<br>Telegram-канал ${TG_A}<br>ВКонтакте ${VK_A}</p>`;
@@ -1165,13 +1169,8 @@ function render(){
   <section class="about">
    <h2>Об игре</h2>
    <p>Это игра-симулятор. Ты проживаешь детство девочки Ани: в каждой сцене выбираешь, как поступили взрослые, и понимаешь, какой вывод из этого могла сделать Аня.</p>
-   <p>Она вырастает, и ты видишь, как это проявляется в её взрослой жизни. В конце игры ты узнаешь её основной способ взаимодействовать с миром, который когда-то помогал. А сейчас?</p>
+   <p>Она вырастает, и ты видишь, как это проявляется в её взрослой жизни. В конце игры ты узнаешь её основной способ взаимодействовать с миром. Когда-то он помогал. А помогает ли сейчас?</p>
    <span class="tag">Игра займёт 10–15 минут</span>
-  </section>
-  <section class="spheres" id="spheres">
-   <h2>Где увидеть<br>взрослую Аню?</h2>
-   <p class="q">Выбери, какие ситуации будут во взрослой части игры. Нажми на круг, и игра начнётся.</p>
-   <div class="grid">${Object.entries(SP_UI).map(([k,v])=>`<button class="sp" data-sphere="${k}"><svg data-art="sp-${k}" viewBox="0 0 118 110" aria-hidden="true"></svg><b>${v.t}</b><small>${v.h}</small></button>`).join("")}</div>
   </section>
   <svg class="wave" viewBox="0 0 390 60" preserveAspectRatio="none" style="background:var(--hill)" aria-hidden="true"><path d="M0 30 C70 0 140 10 200 26 C270 46 330 46 390 22 L390 60 L0 60Z" fill="#4A7759"/></svg>
   <section class="learn">
@@ -1231,12 +1230,15 @@ function render(){
    <div class="eyebrow">Прошло много лет</div>
    <h1>Ане ${ADULT_AGE} года</h1>
   </div>
-  <svg class="grown" data-art="grown" viewBox="0 0 390 300" aria-hidden="true"></svg>
-  <div class="wrap green">
-   <p>${SPHERES[S.sphere].intro} То, что произошло в детстве, забылось. Но способы взаимодействия с миром остались прежними.</p>
-   <p>Сейчас будет ${nA} ситуаций из её взрослой жизни. ${op?"В каждой ты увидишь, как Аня поступает, когда у неё есть силы, и сможешь посмотреть, как она возвращается к себе, если теряет опору.":"В каждой ты увидишь, что Аня делает по привычке, и сможешь выбрать: привычный способ или новый."}</p>
-   <button class="btn" id="next" style="margin-top:6px">Посмотреть</button>
-  </div>`;
+  <svg class="grown fit" data-art="grown" viewBox="0 0 390 300" aria-hidden="true"></svg>
+  <div class="wrap green fitg">
+   <p>То, что произошло в детстве, забылось. Но способы взаимодействия с миром остались прежними.</p>
+   <p>Впереди ${N_ADULT} ситуаций. ${op?"В каждой ты увидишь, как Аня поступает, когда у неё есть силы, и сможешь посмотреть, как она возвращается к себе, если теряет опору.":"В каждой можно поступить привычно или попробовать по-новому."}</p>
+  </div>
+  <section class="spheres pick" style="padding-top:0">
+   <h2>Куда заглянем?</h2>
+   <div class="grid">${Object.entries(SP_UI).map(([k,v])=>`<button class="sp" data-sphere="${k}"><svg data-art="sp-${k}" viewBox="0 0 118 110" aria-hidden="true"></svg><b>${v.t}</b><small>${v.h}</small></button>`).join("")}</div>
+  </section>`;
  }
  else if(S.screen==="adult"){
   const a=A(S.i), t=(S.aTypes&&S.aTypes[S.i])||mainType(), v=a.by[t], op=t==="opora";
@@ -1306,12 +1308,10 @@ function render(){
     <p class="small" style="margin-top:8px">Заметить свой способ – уже много. С этим часто и приходят в терапию: чтобы увидеть выбор там, где раньше его не было видно.</p>
    </div>
    <div class="cta"><b>Узнала в этой истории себя?</b>
-    <p class="small">Если хочется разобраться глубже:</p>
-    <div class="links">
-     <a class="lk" href="${IG}" target="_blank" rel="noopener"><span>Instagram ${NICK}</span><small>путь в психологию: шаг за шагом</small></a>
-     <a class="lk" href="${TG_URL}" target="_blank" rel="noopener"><span>Telegram «На своей стороне»</span><small>вопросы, которые помогают опереться на себя</small></a>
-     <a class="lk" href="${VK_URL}" target="_blank" rel="noopener"><span>ВКонтакте «Рядом. Пространство поддержки материнства»</span><small>поддержка для мам</small></a>
-    </div></div>
+    <p class="small">${S.sphere==="mom"?"Рядом есть другие мамы, которым это знакомо.":"Заметить свой способ уже много. Дальше можно понаблюдать за собой: 7 дней, по несколько минут."}</p>
+    <a class="btn" id="mainCta" href="${S.sphere==="mom"?VK_URL:DIARY_URL}" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:10px;text-decoration:none">${S.sphere==="mom"?"Заглянуть в «Рядом»":"Взять дневник чувств"}</a>
+    <p class="note" style="margin-top:14px;line-height:1.7">Ещё: <a href="${IG}" target="_blank" rel="noopener">Instagram ${NICK}</a> · <a href="${TG_URL}" target="_blank" rel="noopener">Telegram «На своей стороне»</a>${S.sphere==="mom"?"":` · <a href="${VK_URL}" target="_blank" rel="noopener">ВКонтакте «Рядом»</a>`}</p>
+   </div>
    <button class="ghost" id="share" style="margin-bottom:10px">Отправить игру подруге</button>
    <button class="ghost" id="again">Пройти ещё раз с новыми ситуациями</button>
    <p class="note">Это игра для самоисследования, а не психологический тест и не диагноз. Аня – вымышленная героиня. Если что-то откликнулось сильно, это может быть поводом поговорить со специалистом.</p>
@@ -1328,14 +1328,14 @@ function render(){
 
 function bind(){
  const $=s=>app.querySelector(s);
- $("#go")?.addEventListener("click",()=>document.getElementById("spheres").scrollIntoView({behavior:"smooth"}));
+ $("#go")?.addEventListener("click",()=>{ S=fresh(); SEEN.child=[...new Set(SEEN.child.concat(S.childIdx))]; saveSeen(); S.screen="child"; S.i=0; goal("start"); render(); window.scrollTo(0,0); });
  $("#home")?.addEventListener("click",()=>{ if(S.screen==="intro") return; S=fresh(); render(); });
  $("#cont")?.addEventListener("click",()=>{ if(PENDING){S=PENDING;PENDING=null;render()} });
  $("#restart")?.addEventListener("click",()=>{ PENDING=null; clearState(); S=fresh(); render(); });
  $("#resume")?.addEventListener("click",()=>{ const v=savedUnfinished(); if(v){S=v;render()} });
  $("#share")?.addEventListener("click",e=>shareGame(e.currentTarget));
  app.querySelectorAll("[data-sphere]").forEach(b=>b.addEventListener("click",()=>{
-  S.sphere=b.dataset.sphere; S.adultIdx=pickAdult(S.sphere); SEEN.child=[...new Set(SEEN.child.concat(S.childIdx))]; SEEN.adult=[...new Set(SEEN.adult.concat(S.adultIdx))]; saveSeen(); S.screen="child"; S.i=0; render();
+  S.sphere=b.dataset.sphere; S.adultIdx=pickAdult(S.sphere); SEEN.adult=[...new Set(SEEN.adult.concat(S.adultIdx))]; saveSeen(); S.i=0; S.aTypes=adultTypes(); S.screen="adult"; goal("sphere",{sphere:S.sphere}); render(); window.scrollTo(0,0);
  }));
  app.querySelectorAll(".opt[data-k]").forEach(b=>b.addEventListener("click",()=>{
   S.pick=+b.dataset.k; S.scores[C(S.i).opts[S.pick][1]]+=1; S.dec=null; S.screen="childDecide"; render();
@@ -1350,10 +1350,10 @@ function bind(){
  $("#next")?.addEventListener("click",()=>{
   if(S.screen==="childDecide"){ if(S.dec==null||S.feels[S.i]==null) return; S.scores[CONCL[S.childIdx[S.i]][S.dec][1]]+=2; S.decs[S.i]=CONCL[S.childIdx[S.i]][S.dec][0]; S.dec=null; if(S.i<S.childIdx.length-1){S.i++;S.screen="child"} else {S.screen="interlude"} }
   else if(S.screen==="childFeel"){ if(S.feels[S.i]==null) return; if(S.i<S.childIdx.length-1){S.i++;S.screen="child"} else {S.screen="interlude"} }
-  else if(S.screen==="interlude"){ S.i=0; S.aTypes=adultTypes(); S.screen="adult" }
   else if(S.screen==="adultReveal"){ if(S.i<S.adultIdx.length-1){S.i++;S.screen="adult"} else {S.screen="result"} }
   render();
  });
+ $("#mainCta")?.addEventListener("click",()=>goal("cta_main",{target:S.sphere==="mom"?"vk":"diary",sphere:S.sphere||""}));
  $("#again")?.addEventListener("click",()=>{clearState();S=fresh();render()});
  app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
   S.feels[S.i]=+b.dataset.f; app.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));
