@@ -2531,9 +2531,9 @@ function render(){
     <p class="small">Это способ, которым ребёнок справлялся с тем, что было вокруг, чтобы сохранить любовь и безопасность. Когда-то он помогал. Но ребёнок вырастает, а способ остаётся прежним, и иногда во взрослой жизни он уже мешает.</p>
     <p class="small" style="margin-top:8px">Заметить свой способ – уже много. С этим часто и приходят в терапию: чтобы увидеть выбор там, где раньше его не было видно.</p>
    </div>
-   <div class="cta"><b>Узнала в этой истории себя?</b>
-    <p class="small">${S.sphere==="mom"?"Рядом есть другие мамы, которым это знакомо.":"Дальше можно понаблюдать за собой: 7 дней, по несколько минут."}</p>
-    <a class="btn" id="mainCta" href="${S.sphere==="mom"?VK_URL:DIARY_URL}" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:10px;text-decoration:none">${S.sphere==="mom"?"Заглянуть в «Рядом»":"Взять дневник чувств"}</a>
+   <div class="cta"><b>${S.sphere==="mom"?"Узнала в этой истории себя?":{udobnaya:"Сколько раз сегодня ты сказала «да», когда хотела сказать «нет»?",silnaya:"Кто сегодня спросил, как ты? И что ты ответила?",otlichnitsa:"Когда ты в последний раз отдыхала и не ругала себя за это?",nevidimka:"Что было внутри, когда ты сегодня сказала «нормально»?",chutkaya:"Ты знаешь, какое настроение у всех дома. А у тебя какое?",opora:"Что сегодня тебя поддержало?"}[r[0][0]]}</b>
+    <p class="small">${S.sphere==="mom"?"Рядом есть другие мамы, которым это знакомо.":"Дневник чувств поможет это заметить."}</p>
+    <a class="btn" id="mainCta" href="${S.sphere==="mom"?VK_URL:DIARY_URL}" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:10px;text-decoration:none">${S.sphere==="mom"?"Заглянуть в «Рядом»":"Начать сегодня"}</a>
     <p class="note" style="margin-top:14px;line-height:1.7">Ещё: <a href="${IG}" target="_blank" rel="noopener">Instagram ${NICK}</a> · <a href="${TG_URL}" target="_blank" rel="noopener">Telegram «На своей стороне»</a>${S.sphere==="mom"?"":` · <a href="${VK_URL}" target="_blank" rel="noopener">ВКонтакте «Рядом»</a>`}</p>
    </div>
    <button class="ghost" id="share" style="margin-bottom:10px">Отправить игру подруге</button>
