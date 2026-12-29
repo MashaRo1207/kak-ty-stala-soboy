@@ -2387,14 +2387,14 @@ function render(){
   <section class="hero">
    <h1>Как ты<br>стала собой</h1>
    <p class="sub">Пройди путь девочки Ани от 3 до 15 лет и посмотри, как то, что Аня усвоила в детстве, живёт во взрослой жизни.</p>
-   <button class="btn" id="go">Начать игру</button>${savedUnfinished()?`<button class="ghost resume" id="resume">Продолжить игру</button>`:""}
-   <svg class="scene" data-art="hero" viewBox="0 0 390 330" role="img" aria-label="Взрослая Аня держит за руку маленькую Аню возле дома с сердцем"></svg>
+      <svg class="scene" data-art="hero" viewBox="0 0 390 330" role="img" aria-label="Взрослая Аня держит за руку маленькую Аню возле дома с сердцем"></svg>
   </section>
   <section class="about">
    <h2>Об игре</h2>
    <p>Это игра-симулятор. Ты проживаешь детство девочки Ани: в каждой сцене выбираешь, как поступили взрослые, и понимаешь, какой вывод из этого могла сделать Аня.</p>
    <p>Она вырастает, и ты видишь, как это проявляется в её взрослой жизни. В конце игры ты узнаешь её основной способ взаимодействовать с миром. Когда-то он помогал. А помогает ли сейчас?</p>
    <span class="tag">Игра займёт 10–15 минут</span>
+   <div style="margin-top:22px"><button class="btn" id="go" style="width:100%">Начать игру</button>${savedUnfinished()?`<button class="ghost" id="resume" style="width:100%;margin-top:10px">Продолжить игру</button>`:""}</div>
   </section>
   <svg class="wave" viewBox="0 0 390 60" preserveAspectRatio="none" style="background:var(--hill)" aria-hidden="true"><path d="M0 30 C70 0 140 10 200 26 C270 46 330 46 390 22 L390 60 L0 60Z" fill="#4A7759"/></svg>
   <section class="learn">
