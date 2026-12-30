@@ -2567,6 +2567,7 @@ function bind(){
  app.querySelectorAll(".opt[data-d]").forEach(b=>b.addEventListener("click",()=>{
   S.dec=+b.dataset.d; app.querySelectorAll(".opt[data-d]").forEach(x=>x.classList.toggle("on",x===b));
   const n=$("#next"); if(n) n.disabled=S.feels[S.i]==null; saveState();
+  if(n) setTimeout(()=>{const r=n.getBoundingClientRect(), d=Math.min(r.bottom-innerHeight+16, b.getBoundingClientRect().top-70); if(d>0) window.scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});},120);
  }));
  app.querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",()=>{
   S.adultPick=b.dataset.a; if(S.adultPick==="new") S.newWays++; S.screen="adultReveal"; render();
