@@ -2457,7 +2457,7 @@ function render(){
   <svg class="grown fit" data-art="grown" viewBox="0 0 390 300" aria-hidden="true"></svg>
   <div class="wrap green fitg">
    <p>То, что произошло в детстве, забылось. Но способы взаимодействия с миром остались прежними.</p>
-   <p>Впереди ${N_ADULT} ситуаций. ${op?"В каждой ты увидишь, как Аня поступает, когда у неё есть силы, и сможешь посмотреть, как она возвращается к себе, если теряет опору.":"В каждой можно поступить привычно или попробовать по-новому."}</p>
+   <p>Впереди ${N_ADULT} ситуаций. ${op?"В каждой ты увидишь, как Аня поступает, когда она в ресурсе, и сможешь посмотреть, что бывает, когда ресурс на нуле.":"В каждой можно поступить привычно или попробовать по-новому."}</p>
   </div>
   <section class="spheres pick" style="padding-top:0">
    <h2>Куда заглянем?</h2>
@@ -2472,15 +2472,15 @@ function render(){
    <span class="pill" style="background:${GROUP_UI[a.group].c}">${a.who}</span>
    <h2>${a.title}</h2>
    <p class="situ">${a.text}</p>
-   <div class="box soft"><div class="label">${op?"Как Аня поступает, когда у неё есть силы":"Как Аня поступает по привычке"}</div><p>${v[0]}</p></div>
+   <div class="box soft"><div class="label">${op?"Когда Аня в ресурсе":"Как Аня поступает по привычке"}</div><p>${v[0]}</p></div>
    <p class="muted small center" style="margin-top:2px">Что выберешь?</p>
    <div class="row wide"><button class="ghost" data-a="old">Привычный способ</button><button class="btn" data-a="new">Попробовать новый способ</button></div>
   </div>`;
  }
  else if(S.screen==="adultReveal"){
   const a=A(S.i), t=(S.aTypes&&S.aTypes[S.i])||mainType(), v=a.by[t], op=t==="opora", nw=S.adultPick==="new";
-  const mainL = nw ? (op?"Когда Аня теряет опору":"Аня пробует новый способ") : "Что происходит дальше";
-  const otherL = nw ? (op?"А когда есть силы":"А если привычный способ") : (op?"А если Аня потеряет опору":"А если новый способ");
+  const mainL = nw ? (op?"Когда ресурс на нуле":"Аня пробует новый способ") : "Что происходит дальше";
+  const otherL = nw ? (op?"А когда Аня в ресурсе":"А если привычный способ") : (op?"А если ресурс на нуле":"А если новый способ");
   h=`${TOP}${ages(S.i,true)}<div class="wrap fade">
    ${eyerow(`Взрослая жизнь · ${S.i+1} из ${nA}`,"a"+S.i)}
    <span class="pill" style="background:${GROUP_UI[a.group].c}">${a.who}</span>
@@ -2488,7 +2488,7 @@ function render(){
    <p class="muted">${a.text}</p>
    <div class="box ${nw?"lime":"peach"}" style="padding-top:20px"><svg class="badge" data-art="${nw?"sprout":"wave"}" viewBox="0 0 60 60" aria-hidden="true"></svg><div class="label">${mainL}</div><p>${nw?v[2]:v[1]}</p></div>
    ${!nw && !op && LATER[S.adultIdx[S.i]] ? `<div class="box pink"><div class="label">К чему это может привести</div><p>${LATER[S.adultIdx[S.i]][t]}</p></div>` : ""}
-   <details class="alt"><summary class="ghost">${op?(nw?"А когда есть силы?":"А если Аня потеряет опору?"):(nw?"Посмотреть привычный способ":"Посмотреть новый способ")}</summary><div class="box blue"><div class="label">${otherL}</div><p>${nw?v[1]:v[2]}</p></div></details>
+   <details class="alt"><summary class="ghost">${op?(nw?"А когда Аня в ресурсе?":"А если ресурс на нуле?"):(nw?"Посмотреть привычный способ":"Посмотреть новый способ")}</summary><div class="box blue"><div class="label">${otherL}</div><p>${nw?v[1]:v[2]}</p></div></details>
    <button class="btn" id="next">${S.i<nA-1?"Дальше":"Узнать итог"}</button>
   </div>`;
  }
