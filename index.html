@@ -54,7 +54,7 @@ a{color:var(--deeper);font-weight:600}
 .hero{padding:28px 20px 0}
 .hero .sub{margin:14px 0 20px;color:var(--muted);max-width:310px}
 .btn{display:block;width:100%;text-align:center;background:var(--deep);color:#fff;border:0;border-radius:30px;padding:15px 24px;font-weight:600;font-size:16px;transition:background .15s,transform .1s}
-.btn:hover{background:var(--deeper)}.btn:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){body:not(.nohov) .btn:hover{background:var(--deeper)}}.btn:active{transform:scale(.98)}
 .hero .btn{display:inline-block;width:auto}
 .tag{display:block;font-weight:600;font-size:15px;color:var(--deeper)}
 .scene{display:block;width:calc(100% + 40px);margin:-6px -20px 0;height:auto}
@@ -64,7 +64,7 @@ a{color:var(--deeper);font-weight:600}
 .spheres .q{color:var(--muted);margin:10px 0 22px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
 .sp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:8px 4px 10px;border-radius:22px;transition:background .15s,transform .1s}
-.sp:hover{background:rgba(255,255,255,.35)}.sp:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){body:not(.nohov) .sp:hover{background:rgba(255,255,255,.35)}}.sp:active{transform:scale(.97)}
 .sp svg{width:112px;height:104px}
 .sp b{font-weight:600;font-size:15px}.sp small{color:var(--muted);font-size:12.5px;line-height:1.3}
 .wave{display:block;width:100%;height:auto}
@@ -90,11 +90,11 @@ a{color:var(--deeper);font-weight:600}
 .art{display:block;width:100%;max-width:350px;height:auto;margin:0 auto -4px}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 rgba(0,0,0,.12);font-size:15px;line-height:1.4;transition:background .15s,transform .1s}
-.opt:hover{background:var(--lime)}.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.12)}
+@media (hover:hover) and (pointer:fine){body:not(.nohov) .opt:hover{background:var(--lime)}}.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.12)}
 .opt.on{background:var(--deep);border-color:var(--deep);color:#fff}
 details.alt{margin-top:4px}details.alt>summary{list-style:none;cursor:pointer;margin-bottom:12px}details.alt>summary::-webkit-details-marker{display:none}details.alt[open]>summary{display:none}
 .ghost{display:block;width:100%;text-align:center;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:30px;padding:14px 16px;font-weight:600;font-size:15px;transition:background .15s}
-.ghost:hover{background:var(--lime)}
+@media (hover:hover) and (pointer:fine){body:not(.nohov) .ghost:hover{background:var(--lime)}}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row.wide{grid-template-columns:1fr}
 .bubble{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:3px 3px 0 rgba(0,0,0,.12);margin-bottom:8px}
@@ -165,7 +165,7 @@ a:has(.nick){text-decoration:none}
 .heart.on i{color:#C2566A}
 .feels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .feel{background:#fff;border:1.5px solid var(--ink);border-radius:30px;padding:11px 10px;font-size:15px;box-shadow:2px 2px 0 rgba(0,0,0,.1);transition:background .15s}
-.feel:hover{background:var(--lime)}.feel.on{background:var(--deep);border-color:var(--deep);color:#fff}
+@media (hover:hover) and (pointer:fine){body:not(.nohov) .feel:hover{background:var(--lime)}}.feel.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
 .declist{margin:6px 0 0;padding-left:18px}.declist li{margin:5px 0}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fchips span{background:#fff;border-radius:14px;padding:3px 10px;font-size:13px}
@@ -253,7 +253,7 @@ const TYPES = {
    "можно быть разной и оставаться любимой"
   ],
   "when": "трудно и хочется сорваться",
-  "q": "Что мне сейчас поможет вернуться к себе?"
+  "q": "Как я могу позаботиться о себе прямо сейчас?"
  }
 };
 
@@ -955,7 +955,7 @@ const ADULT = [
    "opora": [
     "«Я очень устала. Давай десять минут поиграем, а потом я отдохну». Дочка соглашается.",
     "Можно заботиться о ребёнке и о себе одновременно.",
-    "Аня раздражённо отвечает: «Отстань». Потом обнимает дочку: «Прости, я очень устала. Давай я полежу, а ты посидишь рядом»."
+    "«Отстань», – раздражённо отвечает Аня. Внутри пусто. Через минуту она обнимает дочку: «Прости, я очень устала»."
    ]
   }
  },
@@ -1067,7 +1067,7 @@ const ADULT = [
     "«А вдруг правда разлюбит?» Аня ждёт. Через десять минут дочка приходит показать, что у куклы оторвалась рука."
    ],
    "opora": [
-    "«Ты очень злишься, что нельзя. Я понимаю. И я тебя люблю». Она остаётся спокойной.",
+    "«Ты злишься, что нельзя. Понимаю. Я всё равно тебя люблю». Аня остаётся спокойной.",
     "Детская злость не пугает её и не разрушает любовь.",
     "Аня обижается и замолкает. Через пару минут возвращается: «Мне было больно это слышать. И я всё равно тебя люблю»."
    ]
@@ -1485,9 +1485,9 @@ const ADULT = [
     "«Что скажет муж? А тренер?» Аня смотрит на сына. Спросить надо его."
    ],
    "opora": [
-    "«Расскажи, что тебе разонравилось. А что хотелось бы вместо?» Они вместе ищут, как быть.",
+    "«А что тебе разонравилось? И чем бы тебе хотелось заниматься?» Аня помогает сыну разобраться.",
     "Она даёт сыну то, чего когда-то не хватало ей.",
-    "Аня по привычке говорит: «Доиграй сезон». Потом спохватывается и спрашивает сына, что случилось."
+    "«Доиграй сезон. Это не обсуждается». Вечером Аня слышит в себе голос своей мамы и идёт к сыну поговорить."
    ]
   }
  },
@@ -1525,7 +1525,7 @@ const ADULT = [
    "opora": [
     "«Тебе страшно. Давай включим ночник, и я посижу с тобой». Через десять минут дочка спит.",
     "Она может успокоить ребёнка и не потерять себя.",
-    "Аня спросонья отвечает резко: «Иди спать!» Потом встаёт, включает ночник и садится рядом."
+    "Аня спросонья бросает: «Иди спать!» И тут же чувствует вину. Встаёт и идёт к дочке."
    ]
   }
  },
@@ -2369,6 +2369,7 @@ function ages(idx, adult){
 }
 
 function render(){
+ document.body.classList.add("nohov"); addEventListener("mousemove",()=>document.body.classList.remove("nohov"),{once:true});
  let h="";
  const nC=S.childIdx.length, nA=S.adultIdx.length;
  if(S.screen==="back"){
